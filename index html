@@ -1,0 +1,52 @@
+< !DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication BD</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f0f2f5}
+.header{background:#1877f2;color:white;padding:15px;text-align:center;font-size:22px;font-weight:bold;position:sticky;top:0}
+.box{background:white;margin:10px;padding:12px;border-radius:10px}
+input{width:95%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}
+button{width:100%;padding:11px;background:#1877f2;color:white;border:none;border-radius:8px;font-size:16px}
+.post{margin-top:8px}
+.post img{width:100%;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="header">Communication BD</div>
+
+<div class="box">
+<h3>Login / Signup</h3>
+<input id="name" placeholder="তোমার নাম লেখো">
+<input id="pass" type="password" placeholder="পাসওয়ার্ড">
+<button onclick="login()">ঢুকো</button>
+<p id="welcome"></p>
+</div>
+
+<div class="box">
+<h3>পোস্ট করো</h3>
+<input id="postText" placeholder="কি ভাবতেছো?">
+<button onclick="addPost()">পোস্ট করো</button>
+</div>
+
+<div id="feed"></div>
+
+<script>
+function login(){
+  let n = document.getElementById('name').value;
+  document.getElementById('welcome').innerHTML = "স্বাগতম, " + n + " ❤️";
+}
+function addPost(){
+  let t = document.getElementById('postText').value;
+  if(t=="") return;
+  let div = document.createElement('div');
+  div.className='box post';
+  div.innerHTML = "<b>তুমি</b><p>"+t+"</p><button onclick='this.innerHTML=\"❤️ Liked\"'>❤️ Like</button>";
+  document.getElementById('feed').prepend(div);
+  document.getElementById('postText').value="";
+}
+</script>
+</body>
+</html>
